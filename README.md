@@ -4,7 +4,7 @@
 
 ## 網站與每日更新
 
-手機優先的 HTML/CSS/JavaScript 靜態網站，由 GitHub Pages 提供，不需要等待 Streamlit 主機喚醒。舊 Streamlit 網址只顯示搬遷通知與新站連結，保留舊書籤的入口。
+手機優先的 HTML/CSS/JavaScript 靜態網站，由 GitHub Pages 提供，不需要等待 Streamlit 主機喚醒。舊 Streamlit 部署已於 2026-12-22 刪除，舊網址不再提供服務，請使用 GitHub Pages 正式網址。
 
 GitHub Actions 每天台北時間 **08:00、22:00** 執行資料擷取、測試、評估、靜態資料輸出與部署；排程可能延遲。使用官方 Daily539Result API，僅在 HTTP 403 時改讀 https://github.com/oomao/Lottery_Taiwan 的 public/data/539/raw.json 公開鏡像。備援可能延遲至翌日，超過兩天未更新會失敗；既有資料衝突或號碼不合法也會停止，不發布錯誤資料。
 
@@ -33,4 +33,4 @@ python -m http.server 8000 --directory public
 
 開啟 http://localhost:8000 。測試：`python -m unittest discover -s tests -v`。
 
-`app.py` 只為舊 Streamlit 網站保留搬遷入口；舊 processed_data.csv 與 lotto_model.pkl 不再使用。現有歷史資料沒有全部重新向官方稽核。持續檢視與調參會污染測試區間，應固定策略累積新的事前紀錄驗證。
+`app.py` 僅保留舊版搬遷頁原始碼，沒有執行中的 Streamlit 部署；舊 processed_data.csv 與 lotto_model.pkl 不再使用。現有歷史資料沒有全部重新向官方稽核。持續檢視與調參會污染測試區間，應固定策略累積新的事前紀錄驗證。
