@@ -1,12 +1,19 @@
 from pathlib import Path
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 BALLS = [f'獎號{i}' for i in range(1, 6)]
 COLUMNS = ['期別', '開獎日期'] + BALLS
+
+def reference_date(latest_draw_date):
+    """Expected next draw under the regular Monday–Saturday schedule."""
+    day = date.fromisoformat(str(latest_draw_date)) + timedelta(days=1)
+    if day.weekday() == 6:
+        day += timedelta(days=1)
+    return day
 
 def validate(df):
     df = df[COLUMNS].copy()

@@ -9,6 +9,10 @@ import io
 import json
 
 class LotteryTests(unittest.TestCase):
+    def test_reference_date_regular_schedule(self):
+        self.assertEqual(reference_date('2026-12-22'), dt.date(2026,12,23))
+        self.assertEqual(reference_date('2026-12-26'), dt.date(2026,12,28))
+        self.assertEqual(reference_date('2026-12-31'), dt.date(2027,1,1))
     def setUp(self):
         self.df = load_data()
     def test_invalid_balls_and_conflicts(self):

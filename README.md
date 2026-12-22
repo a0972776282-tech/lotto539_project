@@ -35,14 +35,14 @@ python -m unittest discover -s tests -v
 
 將修改推到既有 GitHub 儲存庫的預設分支，再於 Actions 啟用 Update lottery data，可先 Run workflow 手動驗證。Workflow 需要儲存庫允許 Actions 寫入 contents；若預設分支保護禁止 bot 推送，需依儲存庫政策調整流程。Streamlit Community Cloud 指定同儲存庫、分支與 app.py。修改推送至 main 後，程式變更也會觸發一次更新驗證；排程會持續在預設分支執行。
 
-排程每天台北 22:15、翌日 00:15 執行，第二次補抓延遲公布資料；GitHub 排程可能延遲，長期無活動的公開儲存庫也可能停用排程。資料超過兩天時網站會提醒。每日資料量很小，版本化 CSV 足夠；多人寫入或需要永久預測紀錄時，再遷移到託管 PostgreSQL。
+排程每天台北 22:00、08:00 執行，早上補抓延遲公布資料；GitHub 排程可能延遲，長期無活動的公開儲存庫也可能停用排程。資料超過兩天時網站會提醒。每日資料量很小，版本化 CSV 足夠；多人寫入或需要永久預測紀錄時，再遷移到託管 PostgreSQL。
 
 ## 官方參考
 
 - https://www.taiwanlottery.com/lotto/history/history_result/
 - https://www.nta.gov.tw/singlehtml/296?cntId=nta_49_296
 
-國庫署說明台彩於晚間 21:30 公告獎號、22:00 公告開獎結果，因此排程安排於 22:15 後。開獎與兌獎一律以官方為準。
+國庫署說明台彩於晚間 21:30 公告獎號、22:00 公告開獎結果，排程依使用者需求安排於 22:00 與 08:00，22:00 若尚未公布完整結果則由早上補抓。開獎與兌獎一律以官方為準。
 ## 雲端資料來源備援
 
 實際部署確認：台彩官方 API 對 GitHub Actions 主機回 HTTP 403。因此保留官方優先，僅在 403 時改讀公開開獎資料鏡像 https://github.com/oomao/Lottery_Taiwan 的 public/data/539/raw.json。這是第三方整理資料，不是官方服務，可能延遲至翌日；網站標示最近同步來源。鏡像若超過兩天未更新會使工作失敗，不會把過期資料當作成功更新。合併時檢查既有期別與球號是否一致，衝突即停止。備援來源不保證長期可用，維護時仍應查看 Actions 失敗通知。
@@ -53,3 +53,5 @@ python -m unittest discover -s tests -v
 Community Cloud 無流量約 12 小時會休眠，不能在 app.py 關閉。自動更新 GitHub 不等同使用者流量，也不保證防止休眠。若需要免等待喚醒，建議將 Actions 的 evaluation.json 與歷史資料輸出成靜態網頁，部署 GitHub Pages；屆時以資料版本檢查、返回前景重查及明確的快取策略處理更新。
 
 參考：https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app 、https://docs.streamlit.io/develop/api-reference/execution-flow/st.fragment
+
+下一期參考號碼標示預計開獎日期：依最後一期日期向後推算週一至週六；特殊加開或停開以官方公告為準。若資料延遲，保留原參考日期並提示，避免把舊號碼誤標為新的日期。
