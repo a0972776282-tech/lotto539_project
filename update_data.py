@@ -15,7 +15,7 @@ def fetch_month(month):
     url = API + '?' + urlencode({'period':'', 'month':month, 'pageNum':1, 'pageSize':50})
     for attempt in range(3):
         try:
-            request = Request(url, headers={'User-Agent':'lotto539-reference/1.0', 'Accept':'application/json'})
+            request = Request(url, headers={'User-Agent':'Mozilla/5.0 (compatible; Lotto539Reference/1.0)', 'Accept':'application/json', 'Origin':'https://www.taiwanlottery.com', 'Referer':'https://www.taiwanlottery.com/'})
             context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
             context.load_default_certs()
             with urlopen(request, timeout=30, context=context) as response:
