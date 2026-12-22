@@ -7,12 +7,10 @@ from lottery import ROOT, BALLS, load_data, evaluate, indicator, pick, reference
 
 OUT = ROOT / 'public'
 
-def monthly_results(df, month, ledger):
+def recent_results(df, ledger, limit=20):
     rows = []
-    for t in range(160, len(df)):
+    for t in range(max(160, len(df) - limit), len(df)):
         draw = df.iloc[t]
-        if not draw['開獎日期'].startswith(month):
-            continue
         past = df.iloc[:t]
         saved = ledger.get(draw['開獎日期'])
         if saved and saved['based_on_issue'] == int(past.iloc[-1]['期別']):
@@ -39,16 +37,15 @@ def build():
         ledger.setdefault(expected, {'based_on_issue': report['latest_issue'], 'numbers': report['reference_numbers'],
                                     'window': report['selected_window'], 'recorded_at': now.isoformat()})
     logpath.write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding='utf-8')
-    snapshot = {'report': report, 'reference_date': expected, 'month': now.strftime('%Y-%m'),
-                'monthly': monthly_results(df, now.strftime('%Y-%m'), ledger),
-                'recent': [{'date': str(r['開獎日期']), 'issue': int(r['期別']), 'numbers': [int(r[c]) for c in BALLS]} for _,r in df.tail(10).iloc[::-1].iterrows()]}
+    snapshot = {'report': report, 'reference_date': expected, 'comparisons': recent_results(df, ledger),
+                'latest_numbers': [int(df.iloc[-1][c]) for c in BALLS]}
     OUT.mkdir(exist_ok=True)
     payload = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':'))
     version = hashlib.sha256(payload.encode()).hexdigest()[:16]
     asset_version = hashlib.sha256(b''.join((OUT / name).read_bytes() for name in ['index.html','app.js','style.css'])).hexdigest()[:16]
     (OUT / 'data.json').write_text(payload, encoding='utf-8')
     (OUT / 'version.json').write_text(json.dumps({'version': version, 'app_version': asset_version}), encoding='utf-8')
-    print(f'Static snapshot {version}: {len(snapshot["monthly"])} monthly draws')
+    print(f'Static snapshot {version}: {len(snapshot["comparisons"])} recent comparisons')
 
 if __name__ == '__main__':
     build()
