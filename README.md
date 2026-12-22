@@ -46,3 +46,10 @@ python -m unittest discover -s tests -v
 ## 雲端資料來源備援
 
 實際部署確認：台彩官方 API 對 GitHub Actions 主機回 HTTP 403。因此保留官方優先，僅在 403 時改讀公開開獎資料鏡像 https://github.com/oomao/Lottery_Taiwan 的 public/data/539/raw.json。這是第三方整理資料，不是官方服務，可能延遲至翌日；網站標示最近同步來源。鏡像若超過兩天未更新會使工作失敗，不會把過期資料當作成功更新。合併時檢查既有期別與球號是否一致，衝突即停止。備援來源不保證長期可用，維護時仍應查看 Actions 失敗通知。
+## 已開啟頁面的更新與休眠
+
+網站資料區使用 Streamlit fragment，每 60 秒重新讀取 data.csv 與 evaluation.json，沒有 Python 資料快取，另提供「重新整理資料」按鈕及台北時間的頁面檢查時間。這是活動連線中的資料更新，不是向所有裝置推送強制瀏覽器重載；手機背景暫停、離線或斷線時不保證計時執行，回到頁面可按重新整理。部署同步仍需要 Streamlit 拉取 GitHub 的時間。
+
+Community Cloud 無流量約 12 小時會休眠，不能在 app.py 關閉。自動更新 GitHub 不等同使用者流量，也不保證防止休眠。若需要免等待喚醒，建議將 Actions 的 evaluation.json 與歷史資料輸出成靜態網頁，部署 GitHub Pages；屆時以資料版本檢查、返回前景重查及明確的快取策略處理更新。
+
+參考：https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app 、https://docs.streamlit.io/develop/api-reference/execution-flow/st.fragment
