@@ -1,0 +1,41 @@
+name: Update lottery data
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app.py"
+      - "lottery.py"
+      - "update_data.py"
+      - "requirements.txt"
+      - "tests/**"
+      - ".github/workflows/update.yml"
+  schedule:
+    - cron: '15 14 * * *'
+    - cron: '15 16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lottery-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python update_data.py
+      - name: Commit validated data and evaluation
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data.csv evaluation.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update official draws and window evaluation"
+            git push
+          fi

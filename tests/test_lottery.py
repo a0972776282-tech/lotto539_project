@@ -1,0 +1,36 @@
+import unittest
+from unittest.mock import patch
+import numpy as np
+import pandas as pd
+from lottery import *
+from update_data import fetch_month
+
+class LotteryTests(unittest.TestCase):
+    def setUp(self):
+        self.df = load_data()
+    def test_invalid_balls_and_conflicts(self):
+        for value in [0,40,1.5]:
+            bad=self.df.head(1).copy().astype({BALLS[0]: float}); bad.loc[0,BALLS[0]]=value
+            with self.assertRaises(ValueError): validate(bad)
+        bad=self.df.head(1).copy(); bad.loc[0,BALLS[0]]=bad.loc[0,BALLS[1]]
+        with self.assertRaises(ValueError): validate(bad)
+        bad=self.df.head(1).copy(); bad.loc[0,BALLS]=[1,2,3,4,5]
+        with self.assertRaises(ValueError): validate(pd.concat([self.df,bad]))
+    def test_normalization_idempotent(self):
+        pd.testing.assert_frame_equal(validate(self.df),self.df)
+        self.assertEqual(len(validate(pd.concat([self.df,self.df]))),len(self.df))
+    def test_holdout_cannot_change_selected_window(self):
+        original=evaluate(self.df)
+        modified=self.df.copy(); modified.loc[modified.index[-40:],BALLS]=[1,2,3,4,5]
+        self.assertEqual(evaluate(modified)['selected_window'],original['selected_window'])
+    def test_prediction_has_five_unique_numbers(self):
+        for w in [10,20,30,60,90]:
+            nums=pick(indicator(self.df),w)
+            self.assertEqual(len(set(nums)),5)
+            self.assertTrue(all(1<=n<=39 for n in nums))
+    def test_api_schema_failure_does_not_succeed(self):
+        with patch('update_data.urlopen',side_effect=ValueError('bad payload')), patch('update_data.time.sleep'):
+            with self.assertRaises(ValueError): fetch_month('2026-10')
+
+if __name__=='__main__': unittest.main()
+
