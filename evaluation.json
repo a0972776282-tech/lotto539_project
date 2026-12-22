@@ -49,5 +49,6 @@
     39
   ],
   "note": "最後測試區間不可用於選窗；反覆檢視後調整設計會污染測試，需累積新資料再驗證。",
-  "update_source": "公開備援鏡像 oomao/Lottery_Taiwan（可能延遲至翌日）"
+  "update_source": "公開備援鏡像 oomao/Lottery_Taiwan（可能延遲至翌日）",
+  "source_checked_at": "2026-12-22T14:25:33.388834+00:00"
 }
