@@ -3,7 +3,10 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 from lottery import *
-from update_data import fetch_month
+from update_data import fetch_month, fetch_mirror
+import datetime as dt
+import io
+import json
 
 class LotteryTests(unittest.TestCase):
     def setUp(self):
@@ -31,6 +34,16 @@ class LotteryTests(unittest.TestCase):
     def test_api_schema_failure_does_not_succeed(self):
         with patch('update_data.urlopen',side_effect=ValueError('bad payload')), patch('update_data.time.sleep'):
             with self.assertRaises(ValueError): fetch_month('2026-10')
+    def test_mirror_rejects_stale_data(self):
+        payload = [{'drawTerm': '115000001', 'drawDate': '2026-01-01', 'numbers': [1,2,3,4,5]}]
+        with patch('update_data.urlopen', return_value=io.BytesIO(json.dumps(payload).encode())):
+            with self.assertRaises(ValueError):
+                fetch_mirror(self.df, dt.date(2026, 1, 5))
+    def test_mirror_validates_numbers(self):
+        payload = [{'drawTerm': '115000001', 'drawDate': '2026-01-01', 'numbers': [1,1,3,4,5]}]
+        with patch('update_data.urlopen', return_value=io.BytesIO(json.dumps(payload).encode())):
+            with self.assertRaises(ValueError):
+                fetch_mirror(self.df, dt.date(2026, 1, 1))
 
 if __name__=='__main__': unittest.main()
 

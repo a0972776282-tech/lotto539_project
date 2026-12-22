@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
@@ -73,8 +74,11 @@ def evaluate(df, windows=(10, 20, 30, 60, 90), holdout=40):
             'reference_numbers': pick(y, chosen),
             'note': '最後測試區間不可用於選窗；反覆檢視後調整設計會污染測試，需累積新資料再驗證。'}
 
-def save_report():
+def save_report(source=None):
     report = evaluate(load_data())
+    if source:
+        report['update_source'] = source
+        report['source_checked_at'] = datetime.now(timezone.utc).isoformat()
     path = ROOT / 'evaluation.json'
     temp = path.with_suffix('.tmp')
     temp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')

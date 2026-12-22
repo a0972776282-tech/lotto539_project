@@ -43,3 +43,6 @@ python -m unittest discover -s tests -v
 - https://www.nta.gov.tw/singlehtml/296?cntId=nta_49_296
 
 國庫署說明台彩於晚間 21:30 公告獎號、22:00 公告開獎結果，因此排程安排於 22:15 後。開獎與兌獎一律以官方為準。
+## 雲端資料來源備援
+
+實際部署確認：台彩官方 API 對 GitHub Actions 主機回 HTTP 403。因此保留官方優先，僅在 403 時改讀公開開獎資料鏡像 https://github.com/oomao/Lottery_Taiwan 的 public/data/539/raw.json。這是第三方整理資料，不是官方服務，可能延遲至翌日；網站標示最近同步來源。鏡像若超過兩天未更新會使工作失敗，不會把過期資料當作成功更新。合併時檢查既有期別與球號是否一致，衝突即停止。備援來源不保證長期可用，維護時仍應查看 Actions 失敗通知。

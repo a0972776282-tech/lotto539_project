@@ -19,6 +19,7 @@ except (OSError, ValueError, KeyError) as exc:
     st.stop()
 latest = df.iloc[-1]
 st.caption(f"資料截至 {latest['開獎日期']} · 第 {latest['期別']} 期")
+st.caption('最近同步來源：' + report.get('update_source', '既有資料 / 台灣彩券'))
 if (dt.datetime.now(ZoneInfo('Asia/Taipei')).date() - dt.date.fromisoformat(latest['開獎日期'])).days > 2:
     st.warning('資料已超過兩天未更新，本頁參考號碼可能尚未反映最近開獎。')
 st.subheader('下一期參考號碼')
