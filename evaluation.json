@@ -3,52 +3,52 @@
   "windows": [
     {
       "window": 10,
-      "validation_mean_hits": 0.550561797752809,
+      "validation_mean_hits": 0.547486033519553,
       "test_mean_hits": 0.525,
       "test_two_plus_rate": 0.15
     },
     {
       "window": 20,
-      "validation_mean_hits": 0.6853932584269663,
-      "test_mean_hits": 0.725,
+      "validation_mean_hits": 0.6871508379888268,
+      "test_mean_hits": 0.7,
       "test_two_plus_rate": 0.125
     },
     {
       "window": 30,
-      "validation_mean_hits": 0.6741573033707865,
+      "validation_mean_hits": 0.6759776536312849,
       "test_mean_hits": 0.75,
       "test_two_plus_rate": 0.125
     },
     {
       "window": 60,
-      "validation_mean_hits": 0.601123595505618,
+      "validation_mean_hits": 0.6033519553072626,
       "test_mean_hits": 0.825,
       "test_two_plus_rate": 0.2
     },
     {
       "window": 90,
-      "validation_mean_hits": 0.6235955056179775,
+      "validation_mean_hits": 0.6256983240223464,
       "test_mean_hits": 0.775,
       "test_two_plus_rate": 0.175
     }
   ],
   "selected_window": 20,
-  "validation_periods": 178,
+  "validation_periods": 179,
   "test_periods": 40,
-  "test_start": "2026-11-06",
-  "test_end": "2026-12-22",
+  "test_start": "2026-11-07",
+  "test_end": "2026-12-23",
   "random_expected_hits": 0.6410256410256411,
-  "selected_test_mean_hits": 0.725,
-  "latest_issue": 115000308,
-  "latest_date": "2026-12-22",
+  "selected_test_mean_hits": 0.7,
+  "latest_issue": 115000309,
+  "latest_date": "2026-12-23",
   "reference_numbers": [
     9,
-    29,
+    12,
     30,
     38,
     39
   ],
   "note": "最後測試區間不可用於選窗；反覆檢視後調整設計會污染測試，需累積新資料再驗證。",
   "update_source": "公開備援鏡像 oomao/Lottery_Taiwan（可能延遲至翌日）",
-  "source_checked_at": "2026-12-23T03:45:52.385363+00:00"
+  "source_checked_at": "2026-12-23T19:45:40.719559+00:00"
 }
