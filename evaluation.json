@@ -3,52 +3,52 @@
   "windows": [
     {
       "window": 10,
-      "validation_mean_hits": 0.5444444444444444,
-      "test_mean_hits": 0.55,
+      "validation_mean_hits": 0.5414364640883977,
+      "test_mean_hits": 0.575,
       "test_two_plus_rate": 0.15
     },
     {
       "window": 20,
-      "validation_mean_hits": 0.6888888888888889,
-      "test_mean_hits": 0.675,
+      "validation_mean_hits": 0.6906077348066298,
+      "test_mean_hits": 0.65,
       "test_two_plus_rate": 0.125
     },
     {
       "window": 30,
-      "validation_mean_hits": 0.6777777777777778,
-      "test_mean_hits": 0.725,
+      "validation_mean_hits": 0.6795580110497238,
+      "test_mean_hits": 0.7,
       "test_two_plus_rate": 0.125
     },
     {
       "window": 60,
-      "validation_mean_hits": 0.6,
-      "test_mean_hits": 0.85,
-      "test_two_plus_rate": 0.2
+      "validation_mean_hits": 0.6077348066298343,
+      "test_mean_hits": 0.8,
+      "test_two_plus_rate": 0.175
     },
     {
       "window": 90,
-      "validation_mean_hits": 0.6222222222222222,
-      "test_mean_hits": 0.8,
+      "validation_mean_hits": 0.6243093922651933,
+      "test_mean_hits": 0.775,
       "test_two_plus_rate": 0.175
     }
   ],
   "selected_window": 20,
-  "validation_periods": 180,
+  "validation_periods": 181,
   "test_periods": 40,
-  "test_start": "2026-11-09",
-  "test_end": "2026-12-24",
+  "test_start": "2026-11-10",
+  "test_end": "2026-12-25",
   "random_expected_hits": 0.6410256410256411,
-  "selected_test_mean_hits": 0.675,
-  "latest_issue": 115000310,
-  "latest_date": "2026-12-24",
+  "selected_test_mean_hits": 0.65,
+  "latest_issue": 115000311,
+  "latest_date": "2026-12-25",
   "reference_numbers": [
+    6,
     9,
     14,
-    30,
-    38,
+    16,
     39
   ],
   "note": "最後測試區間不可用於選窗；反覆檢視後調整設計會污染測試，需累積新資料再驗證。",
   "update_source": "公開備援鏡像 oomao/Lottery_Taiwan（可能延遲至翌日）",
-  "source_checked_at": "2026-12-25T03:33:05.969856+00:00"
+  "source_checked_at": "2026-12-25T19:30:36.512554+00:00"
 }
