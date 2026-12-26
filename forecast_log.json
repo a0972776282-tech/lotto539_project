@@ -59,5 +59,18 @@
     "window_months": 6,
     "model_version": "random_forest_6_calendar_months_v1",
     "recorded_at": "2026-12-26T18:22:43.163566+08:00"
+  },
+  "2026-12-28:random_forest_6_calendar_months_v1": {
+    "based_on_issue": 115000312,
+    "numbers": [
+      7,
+      13,
+      19,
+      28,
+      34
+    ],
+    "window_months": 6,
+    "model_version": "random_forest_6_calendar_months_v1",
+    "recorded_at": "2026-12-27T02:34:16.855928+08:00"
   }
 }

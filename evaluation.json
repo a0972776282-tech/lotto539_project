@@ -3,51 +3,23 @@
   "model_label": "隨機森林 · 最近 6 個月",
   "window_months": 6,
   "test_periods": 40,
-  "test_start": "2026-11-10",
-  "test_end": "2026-12-25",
+  "test_start": "2026-11-11",
+  "test_end": "2026-12-26",
   "selected_test_mean_hits": 0.55,
-  "latest_issue": 115000311,
-  "latest_date": "2026-12-25",
+  "latest_issue": 115000312,
+  "latest_date": "2026-12-26",
   "reference_numbers": [
-    9,
-    15,
-    22,
-    29,
-    36
+    7,
+    13,
+    19,
+    28,
+    34
   ],
-  "training_start": "2026-06-25",
-  "training_end": "2026-12-25",
+  "training_start": "2026-06-26",
+  "training_end": "2026-12-26",
   "training_draws": 158,
   "training_pairs": 157,
   "backtest": [
-    {
-      "date": "2026-11-10",
-      "issue": 115000272,
-      "numbers": [
-        7,
-        12,
-        20,
-        28,
-        33
-      ],
-      "model_version": "random_forest_6_calendar_months_v1",
-      "model_label": "隨機森林 · 最近 6 個月",
-      "window_months": 6,
-      "training_start": "2026-05-09",
-      "training_end": "2026-11-09",
-      "training_draws": 158,
-      "training_pairs": 157,
-      "actual": [
-        1,
-        19,
-        24,
-        29,
-        34
-      ],
-      "matched": [],
-      "hits": 0,
-      "kind": "歷史重建"
-    },
     {
       "date": "2026-11-11",
       "issue": 115000273,
@@ -1178,9 +1150,37 @@
       ],
       "hits": 1,
       "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-26",
+      "issue": 115000312,
+      "numbers": [
+        9,
+        15,
+        22,
+        29,
+        36
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-25",
+      "training_end": "2026-12-25",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        7,
+        25,
+        27,
+        30,
+        34
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
     }
   ],
   "note": "使用上一期五個球號、和值、均值、首尾差預測下一期；100 棵樹，random_state=42。固定最近六個日曆月訓練，每期只使用開獎前的資料。回測不代表未來表現。",
   "update_source": "公開備援鏡像 oomao/Lottery_Taiwan（可能延遲至翌日）",
-  "source_checked_at": "2026-12-26T10:23:48.304369+00:00"
+  "source_checked_at": "2026-12-26T18:34:15.829149+00:00"
 }
