@@ -26,15 +26,25 @@ class LotteryTests(unittest.TestCase):
     def test_normalization_idempotent(self):
         pd.testing.assert_frame_equal(validate(self.df),self.df)
         self.assertEqual(len(validate(pd.concat([self.df,self.df]))),len(self.df))
-    def test_holdout_cannot_change_selected_window(self):
-        original=evaluate(self.df)
-        modified=self.df.copy(); modified.loc[modified.index[-40:],BALLS]=[1,2,3,4,5]
-        self.assertEqual(evaluate(modified)['selected_window'],original['selected_window'])
-    def test_prediction_has_five_unique_numbers(self):
-        for w in [10,20,30,60,90]:
-            nums=pick(indicator(self.df),w)
-            self.assertEqual(len(set(nums)),5)
-            self.assertTrue(all(1<=n<=39 for n in nums))
+    def test_six_month_boundary_and_feature_values(self):
+        history = training_window(self.df)
+        cutoff = pd.Timestamp(self.df.iloc[-1]['開獎日期']) - pd.DateOffset(months=6)
+        expected = self.df[pd.to_datetime(self.df['開獎日期']) >= cutoff].reset_index(drop=True)
+        pd.testing.assert_frame_equal(history, expected)
+        x = features(pd.DataFrame([[1,2,3,4,5]],columns=BALLS))
+        np.testing.assert_array_equal(x, [[1,2,3,4,5,15,3,4]])
+    def test_forecast_uses_original_random_forest_and_shifted_targets(self):
+        with patch('lottery.RandomForestRegressor') as forest:
+            forest.return_value.predict.return_value = np.array([[4.6,12.4,18.6,25.4,34.6]])
+            prediction = forecast(self.df)
+            forest.assert_called_once_with(n_estimators=100,random_state=42)
+            history = training_window(self.df)
+            x,y = forest.return_value.fit.call_args.args
+            np.testing.assert_array_equal(y, history[BALLS].to_numpy()[1:])
+            self.assertEqual(len(x), len(history)-1)
+            self.assertEqual(prediction['numbers'],[5,12,19,25,35])
+    def test_forecast_is_reproducible(self):
+        self.assertEqual(forecast(self.df),forecast(self.df))
     def test_api_schema_failure_does_not_succeed(self):
         with patch('update_data.urlopen',side_effect=ValueError('bad payload')), patch('update_data.time.sleep'):
             with self.assertRaises(ValueError): fetch_month('2026-10')

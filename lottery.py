@@ -3,6 +3,10 @@ import json
 from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+
+MODEL_ID = "random_forest_6_calendar_months_v1"
+MODEL_LABEL = "隨機森林 · 最近 6 個月"
 
 ROOT = Path(__file__).resolve().parent
 BALLS = [f'獎號{i}' for i in range(1, 6)]
@@ -47,42 +51,73 @@ def atomic_csv(df, path):
     df.to_csv(temp, index=False)
     temp.replace(path)
 
-def indicator(df):
-    result = np.zeros((len(df), 39))
-    for i, row in enumerate(df[BALLS].to_numpy(dtype=int)):
-        result[i, row - 1] = 1
+def training_window(df):
+    if len(df) < 2:
+        raise ValueError('至少需要兩期資料')
+    end = pd.Timestamp(df.iloc[-1]['開獎日期'])
+    cutoff = end - pd.DateOffset(months=6)
+    dates = pd.to_datetime(df['開獎日期'])
+    result = df.loc[(dates >= cutoff) & (dates <= end)].reset_index(drop=True)
+    if len(result) < 2:
+        raise ValueError('六個月內至少需要兩期資料')
     return result
 
-def pick(history, window):
-    counts = history[-window:].sum(axis=0)
-    # Stable tie break by number, identical in backtest and production.
-    return np.sort(np.argsort(-counts, kind='stable')[:5] + 1).tolist()
 
-def evaluate(df, windows=(10, 20, 30, 60, 90), holdout=40):
-    y = indicator(df)
-    start = max(windows)
-    split = len(df) - holdout
-    if split - start < 30:
-        raise ValueError('至少需要 160 期，以保留選窗驗證與最後 40 期測試')
+def features(df):
+    balls = df[BALLS].to_numpy(dtype=float)
+    total = balls.sum(axis=1)
+    return np.column_stack([balls, total, np.round(total / 5), balls[:, -1] - balls[:, 0]])
+
+
+def forecast(df):
+    history = training_window(df)
+    x = features(history)
+    model = RandomForestRegressor(n_estimators=100, random_state=42)
+    model.fit(x[:-1], history[BALLS].to_numpy(dtype=float)[1:])
+    raw = model.predict(x[-1:])[0]
+    # Preserve the original regressor and rounding, including any duplicate outputs.
+    numbers = np.clip(np.round(raw).astype(int), 1, 39).tolist()
+    return {'numbers': numbers, 'model_version': MODEL_ID, 'model_label': MODEL_LABEL,
+            'window_months': 6, 'training_start': str(history.iloc[0]['開獎日期']),
+            'training_end': str(history.iloc[-1]['開獎日期']), 'training_draws': len(history),
+            'training_pairs': len(history) - 1}
+
+
+def backtest_rows(df, limit=40):
     rows = []
-    for w in windows:
-        hits = [len(set(pick(y[:t], w)) & set(df.iloc[t][BALLS])) for t in range(start, len(df))]
-        v = np.array(hits[:split-start])
-        test = np.array(hits[split-start:])
-        rows.append({'window': w, 'validation_mean_hits': float(v.mean()), 'test_mean_hits': float(test.mean()), 'test_two_plus_rate': float((test >= 2).mean())})
-    chosen = max(rows, key=lambda r: r['validation_mean_hits'])['window']
-    chosen_row = next(r for r in rows if r['window'] == chosen)
-    return {'strategy': 'rolling_frequency', 'windows': rows, 'selected_window': chosen,
-            'validation_periods': split-start, 'test_periods': holdout,
-            'test_start': str(df.iloc[split]['開獎日期']), 'test_end': str(df.iloc[-1]['開獎日期']),
-            'random_expected_hits': 25/39,
-            'selected_test_mean_hits': chosen_row['test_mean_hits'],
+    for t in range(max(2, len(df) - limit), len(df)):
+        draw = df.iloc[t]
+        prediction = forecast(df.iloc[:t])
+        actual = [int(draw[c]) for c in BALLS]
+        matched = sorted(set(prediction['numbers']) & set(actual))
+        rows.append({'date': str(draw['開獎日期']), 'issue': int(draw['期別']),
+                     **prediction, 'actual': actual, 'matched': matched, 'hits': len(matched),
+                     'kind': '歷史重建'})
+    return rows
+
+
+def evaluate(df, holdout=40):
+    if len(df) < holdout + 2:
+        raise ValueError('資料不足以進行逐期回測')
+    rows = backtest_rows(df, holdout)
+    latest = forecast(df)
+    return {'strategy': MODEL_ID, 'model_label': MODEL_LABEL, 'window_months': 6,
+            'test_periods': len(rows), 'test_start': rows[0]['date'], 'test_end': rows[-1]['date'],
+            'selected_test_mean_hits': float(np.mean([r['hits'] for r in rows])),
             'latest_issue': int(df.iloc[-1]['期別']), 'latest_date': str(df.iloc[-1]['開獎日期']),
-            'reference_numbers': pick(y, chosen),
-            'note': '最後測試區間不可用於選窗；反覆檢視後調整設計會污染測試，需累積新資料再驗證。'}
+            'reference_numbers': latest['numbers'], 'training_start': latest['training_start'],
+            'training_end': latest['training_end'], 'training_draws': latest['training_draws'],
+            'training_pairs': latest['training_pairs'], 'backtest': rows,
+            'note': '使用上一期五個球號、和值、均值、首尾差預測下一期；100 棵樹，random_state=42。固定最近六個日曆月訓練，每期只使用開獎前的資料。回測不代表未來表現。'}
+
 
 def save_report(source=None):
     report = evaluate(load_data())
+    if source is None and (ROOT / 'evaluation.json').exists():
+        previous = json.loads((ROOT / 'evaluation.json').read_text(encoding='utf-8-sig'))
+        for key in ['update_source', 'source_checked_at']:
+            if key in previous:
+                report[key] = previous[key]
     if source:
         report['update_source'] = source
         report['source_checked_at'] = datetime.now(timezone.utc).isoformat()

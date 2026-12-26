@@ -46,5 +46,18 @@
     ],
     "window": 20,
     "recorded_at": "2026-12-26T03:30:36.932320+08:00"
+  },
+  "2026-12-26:random_forest_6_calendar_months_v1": {
+    "based_on_issue": 115000311,
+    "numbers": [
+      9,
+      15,
+      22,
+      29,
+      36
+    ],
+    "window_months": 6,
+    "model_version": "random_forest_6_calendar_months_v1",
+    "recorded_at": "2026-12-26T18:22:43.163566+08:00"
   }
 }

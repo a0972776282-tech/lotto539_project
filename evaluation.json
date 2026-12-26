@@ -1,54 +1,1186 @@
 {
-  "strategy": "rolling_frequency",
-  "windows": [
-    {
-      "window": 10,
-      "validation_mean_hits": 0.5414364640883977,
-      "test_mean_hits": 0.575,
-      "test_two_plus_rate": 0.15
-    },
-    {
-      "window": 20,
-      "validation_mean_hits": 0.6906077348066298,
-      "test_mean_hits": 0.65,
-      "test_two_plus_rate": 0.125
-    },
-    {
-      "window": 30,
-      "validation_mean_hits": 0.6795580110497238,
-      "test_mean_hits": 0.7,
-      "test_two_plus_rate": 0.125
-    },
-    {
-      "window": 60,
-      "validation_mean_hits": 0.6077348066298343,
-      "test_mean_hits": 0.8,
-      "test_two_plus_rate": 0.175
-    },
-    {
-      "window": 90,
-      "validation_mean_hits": 0.6243093922651933,
-      "test_mean_hits": 0.775,
-      "test_two_plus_rate": 0.175
-    }
-  ],
-  "selected_window": 20,
-  "validation_periods": 181,
+  "strategy": "random_forest_6_calendar_months_v1",
+  "model_label": "隨機森林 · 最近 6 個月",
+  "window_months": 6,
   "test_periods": 40,
   "test_start": "2026-11-10",
   "test_end": "2026-12-25",
-  "random_expected_hits": 0.6410256410256411,
-  "selected_test_mean_hits": 0.65,
+  "selected_test_mean_hits": 0.55,
   "latest_issue": 115000311,
   "latest_date": "2026-12-25",
   "reference_numbers": [
-    6,
     9,
-    14,
-    16,
-    39
+    15,
+    22,
+    29,
+    36
   ],
-  "note": "最後測試區間不可用於選窗；反覆檢視後調整設計會污染測試，需累積新資料再驗證。",
+  "training_start": "2026-06-25",
+  "training_end": "2026-12-25",
+  "training_draws": 158,
+  "training_pairs": 157,
+  "backtest": [
+    {
+      "date": "2026-11-10",
+      "issue": 115000272,
+      "numbers": [
+        7,
+        12,
+        20,
+        28,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-09",
+      "training_end": "2026-11-09",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        1,
+        19,
+        24,
+        29,
+        34
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-11",
+      "issue": 115000273,
+      "numbers": [
+        8,
+        17,
+        22,
+        30,
+        35
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-11",
+      "training_end": "2026-11-10",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        14,
+        21,
+        29,
+        30,
+        32
+      ],
+      "matched": [
+        30
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-12",
+      "issue": 115000274,
+      "numbers": [
+        9,
+        15,
+        24,
+        28,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-11",
+      "training_end": "2026-11-11",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        2,
+        9,
+        30,
+        37,
+        38
+      ],
+      "matched": [
+        9
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-13",
+      "issue": 115000275,
+      "numbers": [
+        7,
+        12,
+        18,
+        23,
+        31
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-12",
+      "training_end": "2026-11-12",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        8,
+        11,
+        17,
+        38,
+        39
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-14",
+      "issue": 115000276,
+      "numbers": [
+        5,
+        9,
+        16,
+        25,
+        35
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-13",
+      "training_end": "2026-11-13",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        3,
+        6,
+        20,
+        30,
+        32
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-16",
+      "issue": 115000277,
+      "numbers": [
+        6,
+        12,
+        16,
+        29,
+        34
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-14",
+      "training_end": "2026-11-14",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        11,
+        21,
+        22,
+        35,
+        37
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-17",
+      "issue": 115000278,
+      "numbers": [
+        7,
+        12,
+        19,
+        28,
+        36
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-16",
+      "training_end": "2026-11-16",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        5,
+        17,
+        26,
+        32,
+        38
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-18",
+      "issue": 115000279,
+      "numbers": [
+        5,
+        10,
+        15,
+        24,
+        34
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-18",
+      "training_end": "2026-11-17",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        20,
+        22,
+        27,
+        35,
+        39
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-19",
+      "issue": 115000280,
+      "numbers": [
+        6,
+        12,
+        17,
+        26,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-18",
+      "training_end": "2026-11-18",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        2,
+        10,
+        23,
+        24,
+        37
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-20",
+      "issue": 115000281,
+      "numbers": [
+        6,
+        11,
+        17,
+        21,
+        32
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-19",
+      "training_end": "2026-11-19",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        3,
+        5,
+        7,
+        11,
+        20
+      ],
+      "matched": [
+        11
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-21",
+      "issue": 115000282,
+      "numbers": [
+        5,
+        12,
+        21,
+        25,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-20",
+      "training_end": "2026-11-20",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        7,
+        19,
+        20,
+        28,
+        32
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-23",
+      "issue": 115000283,
+      "numbers": [
+        9,
+        14,
+        22,
+        29,
+        35
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-21",
+      "training_end": "2026-11-21",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        4,
+        7,
+        22,
+        30,
+        34
+      ],
+      "matched": [
+        22
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-24",
+      "issue": 115000284,
+      "numbers": [
+        6,
+        12,
+        18,
+        26,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-23",
+      "training_end": "2026-11-23",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        15,
+        19,
+        23,
+        24,
+        39
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-25",
+      "issue": 115000285,
+      "numbers": [
+        6,
+        12,
+        18,
+        25,
+        32
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-25",
+      "training_end": "2026-11-24",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        6,
+        12,
+        29,
+        32,
+        34
+      ],
+      "matched": [
+        6,
+        12,
+        32
+      ],
+      "hits": 3,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-26",
+      "issue": 115000286,
+      "numbers": [
+        7,
+        12,
+        19,
+        27,
+        34
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-25",
+      "training_end": "2026-11-25",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        12,
+        13,
+        14,
+        21,
+        36
+      ],
+      "matched": [
+        12
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-27",
+      "issue": 115000287,
+      "numbers": [
+        6,
+        14,
+        22,
+        27,
+        31
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-26",
+      "training_end": "2026-11-26",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        8,
+        21,
+        28,
+        35,
+        39
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-28",
+      "issue": 115000288,
+      "numbers": [
+        5,
+        11,
+        16,
+        26,
+        34
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-27",
+      "training_end": "2026-11-27",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        4,
+        12,
+        17,
+        28,
+        34
+      ],
+      "matched": [
+        34
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-11-30",
+      "issue": 115000289,
+      "numbers": [
+        8,
+        13,
+        19,
+        27,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-28",
+      "training_end": "2026-11-28",
+      "training_draws": 159,
+      "training_pairs": 158,
+      "actual": [
+        15,
+        29,
+        31,
+        32,
+        36
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-01",
+      "issue": 115000290,
+      "numbers": [
+        7,
+        13,
+        17,
+        23,
+        28
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-05-30",
+      "training_end": "2026-11-30",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        12,
+        13,
+        16,
+        28,
+        35
+      ],
+      "matched": [
+        13,
+        28
+      ],
+      "hits": 2,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-02",
+      "issue": 115000291,
+      "numbers": [
+        7,
+        14,
+        21,
+        28,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-01",
+      "training_end": "2026-12-01",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        17,
+        19,
+        30,
+        38,
+        39
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-03",
+      "issue": 115000292,
+      "numbers": [
+        8,
+        15,
+        19,
+        24,
+        32
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-02",
+      "training_end": "2026-12-02",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        20,
+        22,
+        27,
+        33,
+        39
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-04",
+      "issue": 115000293,
+      "numbers": [
+        5,
+        11,
+        19,
+        25,
+        34
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-03",
+      "training_end": "2026-12-03",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        8,
+        9,
+        26,
+        32,
+        38
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-05",
+      "issue": 115000294,
+      "numbers": [
+        6,
+        11,
+        19,
+        28,
+        35
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-04",
+      "training_end": "2026-12-04",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        1,
+        17,
+        18,
+        22,
+        39
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-07",
+      "issue": 115000295,
+      "numbers": [
+        9,
+        18,
+        24,
+        28,
+        34
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-05",
+      "training_end": "2026-12-05",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        9,
+        19,
+        31,
+        33,
+        38
+      ],
+      "matched": [
+        9
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-08",
+      "issue": 115000296,
+      "numbers": [
+        5,
+        11,
+        16,
+        25,
+        34
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-08",
+      "training_end": "2026-12-07",
+      "training_draws": 157,
+      "training_pairs": 156,
+      "actual": [
+        5,
+        14,
+        21,
+        23,
+        30
+      ],
+      "matched": [
+        5
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-09",
+      "issue": 115000297,
+      "numbers": [
+        7,
+        13,
+        20,
+        25,
+        32
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-08",
+      "training_end": "2026-12-08",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        10,
+        11,
+        12,
+        25,
+        26
+      ],
+      "matched": [
+        25
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-10",
+      "issue": 115000298,
+      "numbers": [
+        7,
+        15,
+        24,
+        30,
+        35
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-09",
+      "training_end": "2026-12-09",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        2,
+        14,
+        30,
+        32,
+        39
+      ],
+      "matched": [
+        30
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-11",
+      "issue": 115000299,
+      "numbers": [
+        9,
+        14,
+        21,
+        27,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-10",
+      "training_end": "2026-12-10",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        28,
+        29,
+        31,
+        36,
+        37
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-12",
+      "issue": 115000300,
+      "numbers": [
+        10,
+        15,
+        24,
+        28,
+        31
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-11",
+      "training_end": "2026-12-11",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        12,
+        16,
+        30,
+        32,
+        33
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-14",
+      "issue": 115000301,
+      "numbers": [
+        6,
+        15,
+        22,
+        26,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-12",
+      "training_end": "2026-12-12",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        2,
+        5,
+        10,
+        25,
+        39
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-15",
+      "issue": 115000302,
+      "numbers": [
+        13,
+        20,
+        25,
+        30,
+        35
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-15",
+      "training_end": "2026-12-14",
+      "training_draws": 157,
+      "training_pairs": 156,
+      "actual": [
+        4,
+        9,
+        11,
+        14,
+        29
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-16",
+      "issue": 115000303,
+      "numbers": [
+        6,
+        12,
+        18,
+        26,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-15",
+      "training_end": "2026-12-15",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        27,
+        30,
+        34,
+        38,
+        39
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-17",
+      "issue": 115000304,
+      "numbers": [
+        10,
+        15,
+        27,
+        30,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-16",
+      "training_end": "2026-12-16",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        6,
+        8,
+        17,
+        29,
+        33
+      ],
+      "matched": [
+        33
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-18",
+      "issue": 115000305,
+      "numbers": [
+        8,
+        15,
+        20,
+        29,
+        35
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-17",
+      "training_end": "2026-12-17",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        3,
+        6,
+        9,
+        16,
+        21
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-19",
+      "issue": 115000306,
+      "numbers": [
+        7,
+        14,
+        22,
+        27,
+        34
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-18",
+      "training_end": "2026-12-18",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        11,
+        20,
+        28,
+        35,
+        39
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-21",
+      "issue": 115000307,
+      "numbers": [
+        4,
+        11,
+        15,
+        25,
+        33
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-19",
+      "training_end": "2026-12-19",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        19,
+        20,
+        23,
+        24,
+        26
+      ],
+      "matched": [],
+      "hits": 0,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-22",
+      "issue": 115000308,
+      "numbers": [
+        8,
+        15,
+        22,
+        27,
+        32
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-22",
+      "training_end": "2026-12-21",
+      "training_draws": 157,
+      "training_pairs": 156,
+      "actual": [
+        6,
+        7,
+        22,
+        36,
+        38
+      ],
+      "matched": [
+        22
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-23",
+      "issue": 115000309,
+      "numbers": [
+        6,
+        12,
+        18,
+        26,
+        36
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-22",
+      "training_end": "2026-12-22",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        12,
+        16,
+        32,
+        36,
+        37
+      ],
+      "matched": [
+        12,
+        36
+      ],
+      "hits": 2,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-24",
+      "issue": 115000310,
+      "numbers": [
+        8,
+        14,
+        19,
+        26,
+        34
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-23",
+      "training_end": "2026-12-23",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        7,
+        14,
+        15,
+        16,
+        26
+      ],
+      "matched": [
+        14,
+        26
+      ],
+      "hits": 2,
+      "kind": "歷史重建"
+    },
+    {
+      "date": "2026-12-25",
+      "issue": 115000311,
+      "numbers": [
+        8,
+        16,
+        22,
+        28,
+        34
+      ],
+      "model_version": "random_forest_6_calendar_months_v1",
+      "model_label": "隨機森林 · 最近 6 個月",
+      "window_months": 6,
+      "training_start": "2026-06-24",
+      "training_end": "2026-12-24",
+      "training_draws": 158,
+      "training_pairs": 157,
+      "actual": [
+        4,
+        6,
+        19,
+        34,
+        36
+      ],
+      "matched": [
+        34
+      ],
+      "hits": 1,
+      "kind": "歷史重建"
+    }
+  ],
+  "note": "使用上一期五個球號、和值、均值、首尾差預測下一期；100 棵樹，random_state=42。固定最近六個日曆月訓練，每期只使用開獎前的資料。回測不代表未來表現。",
   "update_source": "公開備援鏡像 oomao/Lottery_Taiwan（可能延遲至翌日）",
   "source_checked_at": "2026-12-26T03:30:25.376796+00:00"
 }
